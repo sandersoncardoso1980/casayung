@@ -32,6 +32,11 @@
       (function () {
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!reduced) document.documentElement.classList.add("anim");
+        // A página sempre abre no topo, para a splash fazer sentido no recarregamento.
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+        window.__cySplashStart = Date.now();
+        document.documentElement.classList.add("splashing");
       })();
     </script>
     <style>
@@ -91,6 +96,34 @@
       img { display: block; max-width: 100%; }
       a { color: inherit; }
       .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+      /* ---------- splash de carregamento ---------- */
+      html.splashing, html.splashing body { overflow: hidden; }
+      .splash {
+        position: fixed; inset: 0; z-index: 200;
+        background: #1c150f;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: env(safe-area-inset-top, 0px) 24px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        opacity: 1; transition: opacity 0.6s ease;
+      }
+      .splash.is-done { opacity: 0; pointer-events: none; }
+      .splash-logo { width: min(190px, 56vw); height: auto; }
+      .splash-track {
+        width: 160px; height: 2px; margin-top: 30px;
+        background: rgba(247, 241, 229, 0.22); border-radius: 999px; overflow: hidden;
+      }
+      .splash-fill {
+        height: 100%; width: 0%; background: #d98a7a; border-radius: inherit;
+        transition: width 0.25s ease;
+      }
+      .splash-pct {
+        margin: 14px 0 0; font-size: 11px; font-weight: 700;
+        letter-spacing: 0.28em; text-transform: uppercase; text-indent: 0.28em;
+        color: rgba(247, 241, 229, 0.62); font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash, .splash-fill { transition: none; }
+      }
 
       /* ---------- progresso global ---------- */
       .progress-bar {
@@ -375,8 +408,15 @@
       footer .f-ig { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 8px 10px; color: #f3ecdc; font-weight: 700; font-size: 15px; text-decoration: none; }
       footer .f-ig svg { width: 19px; height: 19px; }
     </style>
+    <noscript><style>.splash { display: none !important; }</style></noscript>
   </head>
   <body>
+    <div class="splash" id="splash" role="status" aria-label="Carregando a Casa Yung">
+      <img class="splash-logo" src="assets/logo-casa-yung-creme.png" alt="" aria-hidden="true" width="649" height="311" fetchpriority="high" />
+      <div class="splash-track" aria-hidden="true"><div class="splash-fill" id="splashFill"></div></div>
+      <p class="splash-pct" id="splashPct" aria-hidden="true">0%</p>
+    </div>
+
     <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -406,7 +446,7 @@
       <!-- HERÓI -->
       <section class="hero" id="inicio">
         <div class="hero-stage">
-          <img class="hero-poster" src="assets/fachada.jpg" alt="Fachada da Casa Yung: vidro, madeira e pedra, com o letreiro da casa" fetchpriority="high" />
+          <img class="hero-poster" src="assets/fachada.jpg" alt="Fachada da Casa Yung: vidro, madeira e pedra, com o letreiro da casa" loading="eager" decoding="async" fetchpriority="high" />
           <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
           <div class="hero-scrim"></div>
           <div class="hero-content">
@@ -432,7 +472,7 @@
       <section class="chapter" id="cap-casa">
         <div class="chapter-stage">
           <div class="chapter-media">
-            <img class="zoom-img" src="assets/deck.jpg" alt="A Casa Yung vista do jardim: deck de madeira, vidro e tons neutros" loading="lazy" />
+            <img class="zoom-img" src="assets/deck.jpg" alt="A Casa Yung vista do jardim: deck de madeira, vidro e tons neutros" loading="lazy" decoding="async" />
           </div>
           <div class="chapter-scrim"></div>
           <div class="chapter-text">
@@ -452,7 +492,7 @@
       <section class="chapter" id="cap-salao">
         <div class="chapter-stage">
           <div class="chapter-media">
-            <img class="zoom-img" src="assets/salao.jpg" alt="Salão da Casa Yung: mesas junto ao grande plano de vidro, com vista para o campo" loading="lazy" />
+            <img class="zoom-img" src="assets/salao.jpg" alt="Salão da Casa Yung: mesas junto ao grande plano de vidro, com vista para o campo" loading="lazy" decoding="async" />
           </div>
           <div class="chapter-scrim"></div>
           <div class="chapter-text">
@@ -472,8 +512,8 @@
       <section class="chapter" id="cap-cozinha">
         <div class="chapter-stage">
           <div class="chapter-media">
-            <img class="zoom-img" src="assets/cozinha.jpg" alt="Cozinha da Casa Yung: fogão industrial de seis bocas e bancadas de inox" loading="lazy" />
-            <img class="zoom-img alt-img" src="assets/cozinha-forno.jpg" alt="Cozinha da Casa Yung: forno e fritadeiras sobre a bancada de inox" loading="lazy" />
+            <img class="zoom-img" src="assets/cozinha.jpg" alt="Cozinha da Casa Yung: fogão industrial de seis bocas e bancadas de inox" loading="lazy" decoding="async" />
+            <img class="zoom-img alt-img" src="assets/cozinha-forno.jpg" alt="Cozinha da Casa Yung: forno e fritadeiras sobre a bancada de inox" loading="lazy" decoding="async" />
           </div>
           <div class="chapter-scrim"></div>
           <div class="chapter-text">
@@ -493,8 +533,8 @@
       <section class="chapter" id="cap-cafe">
         <div class="chapter-stage">
           <div class="chapter-media">
-            <img class="zoom-img" src="assets/lanchonete.jpg" alt="Lanchonete da Casa Yung: salão amplo com mesas de madeira e cadeiras de palhinha" loading="lazy" />
-            <img class="zoom-img alt-img" src="assets/emporio.jpg" alt="Empório da Casa Yung: prateleiras de madeira iluminadas com produtos" loading="lazy" />
+            <img class="zoom-img" src="assets/lanchonete.jpg" alt="Lanchonete da Casa Yung: salão amplo com mesas de madeira e cadeiras de palhinha" loading="lazy" decoding="async" />
+            <img class="zoom-img alt-img" src="assets/emporio.jpg" alt="Empório da Casa Yung: prateleiras de madeira iluminadas com produtos" loading="lazy" decoding="async" />
           </div>
           <div class="chapter-scrim"></div>
           <div class="chapter-text">
@@ -514,9 +554,9 @@
       <section class="chapter chapter--tall" id="cap-vista">
         <div class="chapter-stage">
           <div class="chapter-media">
-            <img class="zoom-img" src="assets/vista-deck.jpg" alt="Deck da Casa Yung com vista para o campo verde e as montanhas" loading="lazy" />
-            <img class="zoom-img alt-img" src="assets/por-do-sol.jpg" alt="Nuvem laranja de pôr do sol sobre a árvore e o gramado da Casa Yung" loading="lazy" />
-            <img class="zoom-img alt-img-2" src="assets/sol-monolito.jpg" alt="Sol se pondo atrás do monólito da Casa Yung, com céu dourado" loading="lazy" />
+            <img class="zoom-img" src="assets/vista-deck.jpg" alt="Deck da Casa Yung com vista para o campo verde e as montanhas" loading="lazy" decoding="async" />
+            <img class="zoom-img alt-img" src="assets/por-do-sol.jpg" alt="Nuvem laranja de pôr do sol sobre a árvore e o gramado da Casa Yung" loading="lazy" decoding="async" />
+            <img class="zoom-img alt-img-2" src="assets/sol-monolito.jpg" alt="Sol se pondo atrás do monólito da Casa Yung, com céu dourado" loading="lazy" decoding="async" />
           </div>
           <div class="chapter-scrim"></div>
           <div class="chapter-text">
@@ -552,7 +592,7 @@
               </div>
             </div>
             <figure class="reveillon-card" style="margin:0">
-              <img src="assets/reveillon.jpg" alt="Arte oficial do Réveillon 2027 da Casa Yung, com taças de espumante" loading="lazy" />
+              <img src="assets/reveillon.jpg" alt="Arte oficial do Réveillon 2027 da Casa Yung, com taças de espumante" loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
@@ -569,21 +609,21 @@
               <p class="soft">É a Verônica quem comanda a cozinha — e é dela a frase que resume a casa: transformar ingredientes em afeto.</p>
             </div>
             <figure class="familia-photo" style="margin:0">
-              <img src="assets/folha.jpg" alt="Folha marcada no concreto claro da Casa Yung" loading="lazy" />
+              <img src="assets/folha.jpg" alt="Folha marcada no concreto claro da Casa Yung" loading="lazy" decoding="async" />
               <figcaption>Uma folha marcada no concreto — memória que fica no piso.</figcaption>
             </figure>
           </div>
           <div class="details-row">
             <figure class="detail-card" style="margin:0">
-              <img src="assets/palhinha.jpg" alt="Detalhe da palhinha trançada das cadeiras do salão" loading="lazy" />
+              <img src="assets/palhinha.jpg" alt="Detalhe da palhinha trançada das cadeiras do salão" loading="lazy" decoding="async" />
               <figcaption>Palhinha<span>o trançado das cadeiras do salão</span></figcaption>
             </figure>
             <figure class="detail-card" style="margin:0">
-              <img src="assets/sousplats.jpg" alt="Sousplats de crochê nas cores da casa: vinho, preto e areia" loading="lazy" />
+              <img src="assets/sousplats.jpg" alt="Sousplats de crochê nas cores da casa: vinho, preto e areia" loading="lazy" decoding="async" />
               <figcaption>Sousplats de crochê<span>nas cores da casa: vinho, preto e areia</span></figcaption>
             </figure>
             <figure class="detail-card" style="margin:0">
-              <img src="assets/emporio.jpg" alt="Prateleiras do empório com garrafas e produtos embalados" loading="lazy" />
+              <img src="assets/emporio.jpg" alt="Prateleiras do empório com garrafas e produtos embalados" loading="lazy" decoding="async" />
               <figcaption>O empório<span>sabores para levar para casa</span></figcaption>
             </figure>
           </div>
@@ -592,7 +632,7 @@
 
       <!-- VISITE -->
       <div class="visite-band" aria-hidden="true">
-        <img src="assets/fachada-lateral.jpg" alt="" loading="lazy" />
+        <img src="assets/fachada-lateral.jpg" alt="" loading="lazy" decoding="async" />
       </div>
       <section class="section" id="visite" style="padding-top:clamp(56px,9svh,96px)">
         <div class="section-inner">
@@ -617,7 +657,7 @@
               </ul>
             </div>
             <figure class="convite-card" style="margin:0">
-              <img src="assets/convite.jpg" alt="Convite oficial de inauguração da Casa Yung: 11.12.2026, às 11h, BR-383 km 27, São Brás do Suaçuí" loading="lazy" />
+              <img src="assets/convite.jpg" alt="Convite oficial de inauguração da Casa Yung: 11.12.2026, às 11h, BR-383 km 27, São Brás do Suaçuí" loading="lazy" decoding="async" />
               <figcaption>O convite oficial da inauguração, assinado pela Família Yung.</figcaption>
             </figure>
           </div>
@@ -656,21 +696,66 @@
         var FRAMES = 120, frames = new Array(FRAMES), loadedCount = 0;
         var heroTarget = 0, heroShown = 0, heroDrawn = -1;
 
-        function frameURL(i) { return "assets/frames/f-" + ("00" + (i + 1)).slice(-3) + ".jpg"; }
+        function frameURL(i) { return "assets/frames/f-" + ("00" + (i + 1)).slice(-3) + ".webp"; }
+
+        /* ---------- splash: progresso real dos frames ---------- */
+        var splash = document.getElementById("splash");
+        var splashFill = document.getElementById("splashFill");
+        var splashPct = document.getElementById("splashPct");
+        var splashStart = window.__cySplashStart || Date.now();
+        var splashHidden = false;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo(0, 0);
+
+        function splashProgress(done, total) {
+          var pct = total > 0 ? Math.round((done / total) * 100) : 100;
+          if (splashFill) splashFill.style.width = pct + "%";
+          if (splashPct) splashPct.textContent = pct + "%";
+        }
+        function hideSplash() {
+          if (splashHidden) return;
+          splashHidden = true;
+          // exibição mínima de ~700ms para não piscar
+          var wait = Math.max(0, 700 - (Date.now() - splashStart));
+          window.setTimeout(function () {
+            html.classList.remove("splashing");
+            if (!splash) return;
+            if (reducedMotion) {
+              if (splash.parentNode) splash.parentNode.removeChild(splash);
+              return;
+            }
+            splash.classList.add("is-done");
+            window.setTimeout(function () {
+              if (splash.parentNode) splash.parentNode.removeChild(splash);
+            }, 650);
+          }, wait);
+        }
+        // teto de 7s: depois disso a página entra e os frames seguem em segundo plano
+        window.setTimeout(hideSplash, Math.max(0, 7000 - (Date.now() - splashStart)));
 
         if (anim && canvas.getContext) {
-          // fila de carregamento: ~4 downloads simultâneos, em ordem
+          // fila de carregamento: ~6 downloads simultâneos, em ordem
           var nextToLoad = 0;
+          function frameDone() {
+            loadedCount++;
+            splashProgress(loadedCount, FRAMES);
+            if (loadedCount >= FRAMES) hideSplash();
+            loadNext();
+          }
           function loadNext() {
             if (nextToLoad >= FRAMES) return;
             var i = nextToLoad++;
             var im = new Image();
-            im.onload = function () { frames[i] = im; loadedCount++; loadNext(); };
-            im.onerror = function () { frames[i] = false; loadedCount++; loadNext(); };
+            im.onload = function () { frames[i] = im; frameDone(); };
+            im.onerror = function () { frames[i] = false; frameDone(); };
             im.src = frameURL(i);
           }
-          for (var k = 0; k < 4; k++) loadNext();
+          for (var k = 0; k < 6; k++) loadNext();
           sizeCanvas();
+        } else {
+          // sem animação de scroll não há frames para esperar: só o poster
+          splashProgress(1, 1);
+          hideSplash();
         }
 
         function sizeCanvas() {
@@ -732,7 +817,7 @@
         });
 
         function updateChapter(cd, p) {
-          var scale = 1.06 + 0.10 * p;
+          var scale = 1.04 + 0.07 * p;
           cd.zooms.forEach(function (im) { im.style.transform = "scale(" + scale.toFixed(4) + ")"; });
           if (cd.alt) cd.alt.style.opacity = ss(0.42, 0.60, p).toFixed(3);
           if (cd.alt2) cd.alt2.style.opacity = ss(0.66, 0.84, p).toFixed(3);
