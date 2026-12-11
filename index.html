@@ -4,12 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <title>Casa Yung — Restaurante e Café · BR-383, km 27 · São Brás do Suaçuí</title>
+    <title>Casa Yung — Restaurante e Café · BR-383, km 27 · São Brás do Suaçuí — MG</title>
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f1e5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#211a14" />
     <meta name="description" content="Casa Yung — restaurante e café na BR-383, km 27, São Brás do Suaçuí (MG). Boa comida, bons encontros e momentos inesquecíveis. Self-service, doces autorais, café e uma vista de tirar o fôlego." />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <!-- Open Graph / Twitter Card — og:url entra no deploy, quando o domínio existir -->
+    <!-- Open Graph / Twitter Card — og:image relativo de propósito: og:url, canonical e og:image absoluto só entram quando existir domínio próprio (apontar para https://<dominio>/assets/preview.jpg). -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Casa Yung" />
@@ -24,6 +27,53 @@
     <meta name="twitter:description" content="Boa comida, bons encontros e momentos inesquecíveis. BR-383, km 27 · São Brás do Suaçuí — MG." />
     <meta name="twitter:image" content="assets/preview.jpg" />
     <meta name="twitter:image:alt" content="Fachada da Casa Yung, restaurante de vidro, madeira e pedra" />
+
+    <!-- ============================================================
+         GA4 (TESTE — ainda não publicado)
+         TROCAR "G-XXXXXXXXXX" pelo Measurement ID real da Casa Yung
+         (formato G-XXXXXXXXXX, criado em analytics.google.com).
+         Com o placeholder, NENHUM dado é coletado e o script do
+         Google nem é carregado — só a estrutura de eventos fica
+         pronta (dataLayer/gtag + console.debug para conferência).
+         Ao trocar pelo ID real, o gtag.js carrega e o page_view
+         passa a ser enviado automaticamente pelo config abaixo.
+         ============================================================ -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      (function () {
+        var GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // <-- trocar pelo ID real
+        window.__cyGaId = GA_MEASUREMENT_ID;
+        gtag("js", new Date());
+        if (GA_MEASUREMENT_ID !== "G-XXXXXXXXXX") {
+          var tag = document.createElement("script");
+          tag.async = true;
+          tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+          document.head.appendChild(tag);
+          gtag("config", GA_MEASUREMENT_ID); // page_view automático
+        }
+      })();
+    </script>
+    <!-- Dados estruturados (SEO local) — sem horários, preços, coordenadas
+         ou avaliações: nada disso foi publicado pela casa. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Casa Yung",
+      "description": "Casa Yung — restaurante e café na BR-383, km 27, São Brás do Suaçuí (MG). Boa comida, bons encontros e momentos inesquecíveis. Self-service, doces autorais, café e uma vista de tirar o fôlego.",
+      "telephone": "+55 31 98259-9355",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "BR-383, km 27",
+        "addressLocality": "São Brás do Suaçuí",
+        "addressRegion": "MG",
+        "postalCode": "35495-000",
+        "addressCountry": "BR"
+      },
+      "sameAs": ["https://www.instagram.com/casa.yung/"]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -398,7 +448,7 @@
       /* ---------- rodapé ---------- */
       footer {
         background: #1c150f; color: #f3ecdc;
-        padding: 64px max(24px, env(safe-area-inset-right, 0px)) calc(46px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) max(24px, env(safe-area-inset-left, 0px));
+        padding: 64px max(24px, env(safe-area-inset-right, 0px)) calc(118px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) max(24px, env(safe-area-inset-left, 0px));
         text-align: center;
       }
       footer .f-logo { height: 76px; width: auto; margin: 0 auto; }
@@ -407,6 +457,28 @@
       footer .f-contact a { color: #f3ecdc; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
       footer .f-ig { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 8px 10px; color: #f3ecdc; font-weight: 700; font-size: 15px; text-decoration: none; }
       footer .f-ig svg { width: 19px; height: 19px; }
+      /* ---------- botão flutuante de WhatsApp (rastreável) ---------- */
+      .wa-float {
+        position: fixed; z-index: 55;
+        right: calc(18px + env(safe-area-inset-right, 0px));
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 56px; min-width: 56px; padding: 0 22px 0 18px;
+        border-radius: 999px; background: #25d366; color: #fff;
+        font-size: 16px; font-weight: 800; text-decoration: none;
+        box-shadow: 0 14px 34px rgba(18, 80, 45, 0.35), 0 2px 8px rgba(0, 0, 0, 0.22);
+        animation: wa-in 0.55s ease 1s both;
+      }
+      .wa-float svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+      .wa-float:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      @keyframes wa-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @media (max-width: 640px) {
+        .wa-float { padding: 0; width: 56px; height: 56px; justify-content: center; }
+        .wa-float .wa-label { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { .wa-float { animation: none; } }
+      .reserva-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
     </style>
     <noscript><style>.splash { display: none !important; }</style></noscript>
   </head>
@@ -426,7 +498,7 @@
           <img class="logo-header logo-header--creme" src="assets/logo-casa-yung-creme.png" alt="" aria-hidden="true" width="649" height="311" />
         </a>
         <div class="header-actions">
-          <a class="icon-link" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener" aria-label="Instagram da Casa Yung (@casa.yung)">
+          <a class="icon-link" data-ga-event="instagram_click" data-ga-location="header" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener" aria-label="Instagram da Casa Yung (@casa.yung)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
@@ -588,7 +660,7 @@
                   <li><span class="lote-name">2º lote</span><span class="lote-price">R$ 520 <small>por pessoa</small></span></li>
                   <li><span class="lote-name">3º lote</span><span class="lote-price">R$ 560 <small>por pessoa</small></span></li>
                 </ul>
-                <p class="reserva-line">Reservas pelo WhatsApp <strong>(31) 98259-9355</strong></p>
+                <p class="reserva-line">Reservas pelo WhatsApp <strong><a data-ga-event="whatsapp_click" data-ga-location="reveillon" href="https://wa.me/5531982599355?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Casa%20Yung%20e%20quero%20saber%20mais%20sobre%20o%20R%C3%A9veillon." target="_blank" rel="noopener">(31) 98259-9355</a></strong></p>
               </div>
             </div>
             <figure class="reveillon-card" style="margin:0">
@@ -648,11 +720,11 @@
                 </li>
                 <li>
                   <span class="label">WhatsApp</span>
-                  <span class="value">(31) 98259-9355</span>
+                  <a class="value" data-ga-event="whatsapp_click" data-ga-location="visite" href="https://wa.me/5531982599355?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Casa%20Yung%20e%20quero%20saber%20mais." target="_blank" rel="noopener">(31) 98259-9355</a>
                 </li>
                 <li>
                   <span class="label">Instagram</span>
-                  <a class="value" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener">@casa.yung</a>
+                  <a class="value" data-ga-event="instagram_click" data-ga-location="visite" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener">@casa.yung</a>
                 </li>
               </ul>
             </div>
@@ -668,16 +740,72 @@
     <footer>
       <img class="f-logo" src="assets/logo-casa-yung-creme.png" alt="Casa Yung — Restaurante" width="649" height="311" />
       <p class="f-addr">Restaurante e café · BR-383, km 27 · São Brás do Suaçuí — MG</p>
-      <p class="f-contact">WhatsApp: <a href="https://wa.me/5531982599355" target="_blank" rel="noopener">(31) 98259-9355</a></p>
-      <a class="f-ig" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener">
+      <p class="f-contact">WhatsApp: <a data-ga-event="whatsapp_click" data-ga-location="rodape" href="https://wa.me/5531982599355?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Casa%20Yung%20e%20quero%20saber%20mais." target="_blank" rel="noopener">(31) 98259-9355</a></p>
+      <a class="f-ig" data-ga-event="instagram_click" data-ga-location="rodape" href="https://www.instagram.com/casa.yung/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
         @casa.yung
       </a>
     </footer>
 
+
+    <a class="wa-float" data-ga-event="whatsapp_click" data-ga-location="flutuante" href="https://wa.me/5531982599355?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Casa%20Yung%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Conversar com a Casa Yung no WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <span class="wa-label">WhatsApp</span>
+    </a>
+
     <script>
       (function () {
         "use strict";
+
+
+        /* ---------- GA4: eventos (teste) ----------
+           Com o Measurement ID placeholder, cada evento só aparece no
+           console (console.debug) e no dataLayer — nada sai da página.
+           Com o ID real, o mesmo código envia para o GA4. */
+        function trackEvent(name, params) {
+          var payload = params || {};
+          if (window.console && console.debug) console.debug("[GA4 teste]", name, payload);
+          if (typeof window.gtag === "function") window.gtag("event", name, payload);
+        }
+        // page_view: no GA4 real ele é automático (config no <head>);
+        // aqui registramos no console só para conferência do teste.
+        if (window.__cyGaId === "G-XXXXXXXXXX") trackEvent("page_view", { page_title: document.title });
+
+        document.addEventListener("click", function (ev) {
+          var link = ev.target && ev.target.closest ? ev.target.closest("[data-ga-event]") : null;
+          if (!link) return;
+          trackEvent(link.getAttribute("data-ga-event"), {
+            location: link.getAttribute("data-ga-location") || "desconhecido",
+            link_url: link.href
+          });
+        });
+
+        // chapter_view: uma vez por capítulo, quando ele cruza o meio da tela
+        var chapterNames = {
+          "cap-casa": "a_casa",
+          "cap-salao": "o_salao",
+          "cap-cozinha": "a_cozinha",
+          "cap-cafe": "cafe_e_doces",
+          "cap-vista": "a_vista",
+          "cap-reveillon": "reveillon"
+        };
+        if ("IntersectionObserver" in window) {
+          var seenChapters = {};
+          var chapterObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting || seenChapters[entry.target.id]) return;
+              seenChapters[entry.target.id] = true;
+              trackEvent("chapter_view", {
+                chapter: chapterNames[entry.target.id] || entry.target.id,
+                chapter_id: entry.target.id
+              });
+            });
+          }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+          Object.keys(chapterNames).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) chapterObserver.observe(el);
+          });
+        }
         var html = document.documentElement;
         var anim = html.classList.contains("anim");
         var bar = document.getElementById("progressBar");
